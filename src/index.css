@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme */
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+    --radius: 0.5rem;
+    --letter-spacing-20-smaller: -0.02em;
+  }
+
+  .dark {
+    /* Dark Theme */
+    --background: 12 12 12;
+    --foreground: 255 255 255;
+    --card: 21 21 21;
+    --card-foreground: 255 255 255;
+    --popover: 21 21 21;
+    --popover-foreground: 255 255 255;
+    --primary: 59 130 246;
+    --primary-foreground: 255 255 255;
+    --secondary: 36 36 36;
+    --secondary-foreground: 255 255 255;
+    --muted: 38 38 38;
+    --muted-foreground: 163 163 163;
+    --accent: 36 36 36;
+    --accent-foreground: 255 255 255;
+    --destructive: 239 68 68;
+    --destructive-foreground: 255 255 255;
+    --border: 38 38 38;
+    --input: 38 38 38;
+    --ring: 212 212 216;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+@layer utilities {
+  .tracking-20-smaller {
+    letter-spacing: var(--letter-spacing-20-smaller);
+  }
+  .heading-semibold {
+    font-family: "Inter", sans-serif;
+    font-weight: 640;
+    letter-spacing: -0.04em;
+  }
+
+  /* Theme backgrounds */
+  .bg-theme-primary {
+    @apply bg-white dark:bg-gray-900;
+  }
+
+  .bg-theme-secondary {
+    @apply bg-gray-50 dark:bg-gray-800;
+  }
+
+  .bg-theme-tertiary {
+    @apply bg-gray-100 dark:bg-gray-700;
+  }
+
+  /* Theme text colors */
+  .text-theme-primary {
+    @apply text-gray-900 dark:text-gray-50;
+  }
+
+  .text-theme-secondary {
+    @apply text-gray-600 dark:text-gray-300;
+  }
+
+  /* Theme borders */
+  .border-theme {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+
+  /* Theme shadows */
+  .shadow-theme {
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  }
+
+  /* Header blur effect (dark mode only) */
+  .header-blur {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--color-gray-700);
+  }
+
+  /* Page container */
+  .page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Monument Bold font class */
+  .monument-bold {
+    font-weight: 700;
+    font-family: "Inter", sans-serif;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Cart animations */
+@keyframes cart-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cart-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.cart-overlay-animate {
+  animation: cart-overlay-in 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-slide-animate {
+  animation: cart-slide-in 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db; /* gray-300 */
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af; /* gray-400 */
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-thumb {
+  background: #3b82f6; /* blue-500 */
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #2563eb; /* blue-600 */
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
