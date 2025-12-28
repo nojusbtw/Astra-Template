@@ -300,20 +300,20 @@ export function SearchButton({ className }: { className?: string }) {
             />
 
             <div
-              className={`fixed inset-4 top-20 bottom-auto bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl z-50 max-h-[80vh] overflow-hidden animate-in fade-in slide-in-from-top-4 duration-300`}
+              className={`fixed inset-4 top-20 bottom-auto bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl z-50 max-h-[80vh] overflow-hidden animate-in fade-in slide-in-from-top-4 duration-300`}
             >
               <form
                 onSubmit={handleSearch}
-                className={`flex items-center gap-3 p-4 border-b border-gray-700`}
+                className={`flex items-center gap-3 p-4 border-b border-gray-200 dark:border-gray-700`}
               >
-                <Search className={`w-5 h-5 text-gray-300 flex-shrink-0`} />
+                <Search className={`w-5 h-5 text-gray-500 dark:text-gray-300 flex-shrink-0`} />
                 <input
                   ref={inputRef}
                   type="text"
                   value={searchQuery}
                   onChange={handleInputChange}
                   placeholder="Search products..."
-                  className={`flex-1 bg-transparent text-gray-50 placeholder:text-gray-300 border-none outline-none text-base`}
+                  className={`flex-1 bg-transparent text-gray-900 dark:text-gray-50 placeholder:text-gray-500 dark:placeholder:text-gray-300 border-none outline-none text-base`}
                 />
                 <Button
                   type="submit"
@@ -333,7 +333,7 @@ export function SearchButton({ className }: { className?: string }) {
               <div className="p-4 space-y-6 overflow-y-auto max-h-[60vh]">
                 {loading && (
                   <div className="text-center py-8">
-                    <p className={`text-gray-300 text-base`}>
+                    <p className={`text-gray-500 dark:text-gray-300 text-base`}>
                       Loading products...
                     </p>
                   </div>
@@ -342,7 +342,7 @@ export function SearchButton({ className }: { className?: string }) {
                 {!loading && filteredProducts.length > 0 && (
                   <div>
                     <h3
-                      className={`text-xs font-medium text-gray-300 uppercase tracking-wider mb-3`}
+                      className={`text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider mb-3`}
                     >
                       {searchQuery ? "Search Results" : "Popular Products"}
                     </h3>
@@ -354,11 +354,11 @@ export function SearchButton({ className }: { className?: string }) {
                           onClick={closeSearch}
                           className={`flex items-center gap-3 p-3 rounded-xl transition-all duration-200 min-h-[44px] ${
                             selectedIndex === index
-                              ? "bg-primary/20 border border-primary-500/50"
-                              : `hover:bg-gray-800 border border-transparent`
+                              ? "bg-primary/10 dark:bg-primary/20 border border-primary-500/50"
+                              : `hover:bg-gray-100 dark:hover:bg-gray-800 border border-transparent`
                           }`}
                         >
-                          <div className="w-12 h-12 rounded-xl bg-gray-800 flex-shrink-0 overflow-hidden">
+                          <div className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-gray-800 flex-shrink-0 overflow-hidden">
                             <img
                               src={product.image || "/placeholder.png"}
                               alt={product.name}
@@ -370,17 +370,17 @@ export function SearchButton({ className }: { className?: string }) {
                           </div>
                           <div className="flex-1 min-w-0">
                             <h4
-                              className={`text-gray-50 text-base font-medium truncate`}
+                              className={`text-gray-900 dark:text-gray-50 text-base font-medium truncate`}
                             >
                               {product.name}
                             </h4>
-                            <p className={`text-gray-300 text-sm truncate`}>
+                            <p className={`text-gray-500 dark:text-gray-300 text-sm truncate`}>
                               {formatter.format(product.basePrice)} &bull;{" "}
                               {product.status}
                             </p>
                           </div>
                           <ArrowRight
-                            className={`w-5 h-5 text-gray-300 flex-shrink-0`}
+                            className={`w-5 h-5 text-gray-400 dark:text-gray-300 flex-shrink-0`}
                           />
                         </Link>
                       ))}
@@ -390,7 +390,7 @@ export function SearchButton({ className }: { className?: string }) {
 
                 {!loading && searchQuery && filteredProducts.length === 0 && (
                   <div className="text-center py-8">
-                    <p className={`text-gray-300 text-base mb-4`}>
+                    <p className={`text-gray-500 dark:text-gray-300 text-base mb-4`}>
                       No products found for "{searchQuery}"
                     </p>
                     <Button
@@ -405,7 +405,7 @@ export function SearchButton({ className }: { className?: string }) {
                 {!loading && (
                   <div>
                     <h3
-                      className={`text-xs font-medium text-gray-300 uppercase tracking-wider mb-3`}
+                      className={`text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider mb-3`}
                     >
                       Quick Access
                     </h3>
@@ -421,25 +421,25 @@ export function SearchButton({ className }: { className?: string }) {
                             onClick={closeSearch}
                             className={`flex items-center gap-3 p-3 rounded-xl transition-all duration-200 min-h-[44px] ${
                               selectedIndex === itemIndex
-                                ? "bg-primary/20 border border-primary-500/50"
-                                : `hover:bg-gray-800 border border-transparent`
+                                ? "bg-primary/10 dark:bg-primary/20 border border-primary-500/50"
+                                : `hover:bg-gray-100 dark:hover:bg-gray-800 border border-transparent`
                             }`}
                           >
-                            <div className="w-12 h-12 rounded-xl bg-primary/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
+                            <div className="w-12 h-12 rounded-xl bg-primary/10 dark:bg-primary/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
                               <IconComponent className="w-6 h-6 text-primary" />
                             </div>
                             <div className="flex-1 min-w-0">
                               <h4
-                                className={`text-gray-50 text-base font-medium truncate`}
+                                className={`text-gray-900 dark:text-gray-50 text-base font-medium truncate`}
                               >
                                 {item.name}
                               </h4>
-                              <p className={`text-gray-300 text-sm truncate`}>
+                              <p className={`text-gray-500 dark:text-gray-300 text-sm truncate`}>
                                 {item.description}
                               </p>
                             </div>
                             <ArrowRight
-                              className={`w-5 h-5 text-gray-300 flex-shrink-0`}
+                              className={`w-5 h-5 text-gray-400 dark:text-gray-300 flex-shrink-0`}
                             />
                           </Link>
                         );
@@ -459,7 +459,7 @@ export function SearchButton({ className }: { className?: string }) {
   return (
     <div ref={containerRef} className="relative flex items-center">
       <div
-        className={`absolute right-0 top-0 h-8 bg-gray-900 border border-gray-700 rounded-md backdrop-blur-md transition-all duration-300 ease-out overflow-hidden ${
+        className={`absolute right-0 top-0 h-8 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md backdrop-blur-md transition-all duration-300 ease-out overflow-hidden ${
           isExpanded ? "w-80 opacity-100" : "w-0 opacity-0"
         }`}
         style={{
@@ -468,17 +468,17 @@ export function SearchButton({ className }: { className?: string }) {
       >
         <form onSubmit={handleSearch} className="h-full flex items-center">
           <div className="flex items-center w-full h-full px-3">
-            <Search className={`w-4 h-4 text-gray-300 flex-shrink-0`} />
+            <Search className={`w-4 h-4 text-gray-500 dark:text-gray-300 flex-shrink-0`} />
             <input
               ref={inputRef}
               type="text"
               value={searchQuery}
               onChange={handleInputChange}
               placeholder="Search products..."
-              className={`flex-1 bg-transparent text-gray-50 text-sm placeholder:text-gray-300 border-none outline-none ml-2 min-w-0`}
+              className={`flex-1 bg-transparent text-gray-900 dark:text-gray-50 text-sm placeholder:text-gray-500 dark:placeholder:text-gray-300 border-none outline-none ml-2 min-w-0`}
             />
-            <div className="shortcut -mr-1 hidden justify-end gap-0.5 whitespace-nowrap text-gray-300 text-xs md:flex">
-              <kbd className="flex h-5 min-w-5 items-center justify-center rounded border border-gray-700 bg-gray-800 px-1">
+            <div className="shortcut -mr-1 hidden justify-end gap-0.5 whitespace-nowrap text-gray-500 dark:text-gray-300 text-xs md:flex">
+              <kbd className="flex h-5 min-w-5 items-center justify-center rounded border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 px-1">
                 Esc
               </kbd>
             </div>
@@ -488,7 +488,7 @@ export function SearchButton({ className }: { className?: string }) {
 
       {isExpanded && (
         <div
-          className={`absolute top-10 right-0 w-80 bg-gray-900 border border-gray-700 rounded-lg shadow-2xl backdrop-blur-md z-50 overflow-hidden`}
+          className={`absolute top-10 right-0 w-80 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-2xl backdrop-blur-md z-50 overflow-hidden`}
         >
           <div className="relative p-4 pb-0">
             <Button
@@ -502,14 +502,14 @@ export function SearchButton({ className }: { className?: string }) {
           <div className="px-4 pb-4 space-y-4">
             {loading && (
               <div className="text-center py-8">
-                <p className={`text-gray-300 text-sm`}>Loading products...</p>
+                <p className={`text-gray-500 dark:text-gray-300 text-sm`}>Loading products...</p>
               </div>
             )}
 
             {!loading && filteredProducts.length > 0 && (
               <div>
                 <h3
-                  className={`text-xs font-medium text-gray-300 uppercase tracking-wider mb-3`}
+                  className={`text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider mb-3`}
                 >
                   {searchQuery ? "Search Results" : "Popular Products"}
                 </h3>
@@ -521,11 +521,11 @@ export function SearchButton({ className }: { className?: string }) {
                       onClick={closeSearch}
                       className={`flex items-center gap-3 p-2 rounded-lg transition-all duration-200 group ${
                         selectedIndex === index
-                          ? "bg-primary/20 border border-primary-500/50"
-                          : `hover:bg-gray-800 border border-transparent`
+                          ? "bg-primary/10 dark:bg-primary/20 border border-primary-500/50"
+                          : `hover:bg-gray-100 dark:hover:bg-gray-800 border border-transparent`
                       }`}
                     >
-                      <div className="w-10 h-10 rounded-lg bg-gray-800 flex-shrink-0 overflow-hidden">
+                      <div className="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex-shrink-0 overflow-hidden">
                         <img
                           src={product.image || "/placeholder.png"}
                           alt={product.name}
@@ -537,17 +537,17 @@ export function SearchButton({ className }: { className?: string }) {
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4
-                          className={`text-gray-50 text-sm font-medium truncate`}
+                          className={`text-gray-900 dark:text-gray-50 text-sm font-medium truncate`}
                         >
                           {product.name}
                         </h4>
-                        <p className={`text-gray-300 text-xs truncate`}>
+                        <p className={`text-gray-500 dark:text-gray-300 text-xs truncate`}>
                           {formatter.format(product.basePrice)} &bull;{" "}
                           {product.status}
                         </p>
                       </div>
                       <ArrowRight
-                        className={`w-4 h-4 text-gray-300 group-hover:text-gray-50 transition-colors duration-200 flex-shrink-0`}
+                        className={`w-4 h-4 text-gray-400 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-gray-50 transition-colors duration-200 flex-shrink-0`}
                       />
                     </Link>
                   ))}
@@ -557,7 +557,7 @@ export function SearchButton({ className }: { className?: string }) {
 
             {!loading && searchQuery && filteredProducts.length === 0 && (
               <div className="text-center py-8">
-                <p className={`text-gray-300 text-sm mb-4`}>
+                <p className={`text-gray-500 dark:text-gray-300 text-sm mb-4`}>
                   No products found for "{searchQuery}"
                 </p>
                 <Button
@@ -572,7 +572,7 @@ export function SearchButton({ className }: { className?: string }) {
             {!loading && (
               <div>
                 <h3
-                  className={`text-xs font-medium text-gray-300 uppercase tracking-wider mb-3`}
+                  className={`text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider mb-3`}
                 >
                   Quick Access
                 </h3>
@@ -587,25 +587,25 @@ export function SearchButton({ className }: { className?: string }) {
                         onClick={closeSearch}
                         className={`flex items-center gap-3 p-2 rounded-lg transition-all duration-200 group ${
                           selectedIndex === itemIndex
-                            ? "bg-primary/20 border border-primary-500/50"
-                            : `hover:bg-gray-800 border border-transparent`
+                            ? "bg-primary/10 dark:bg-primary/20 border border-primary-500/50"
+                            : `hover:bg-gray-100 dark:hover:bg-gray-800 border border-transparent`
                         }`}
                       >
-                        <div className="w-10 h-10 rounded-lg bg-primary/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 rounded-lg bg-primary/10 dark:bg-primary/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
                           <IconComponent className="w-5 h-5 text-primary" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <h4
-                            className={`text-gray-50 text-sm font-medium truncate`}
+                            className={`text-gray-900 dark:text-gray-50 text-sm font-medium truncate`}
                           >
                             {item.name}
                           </h4>
-                          <p className={`text-gray-300 text-xs truncate`}>
+                          <p className={`text-gray-500 dark:text-gray-300 text-xs truncate`}>
                             {item.description}
                           </p>
                         </div>
                         <ArrowRight
-                          className={`w-4 h-4 text-gray-300 group-hover:text-gray-50 transition-colors duration-200 flex-shrink-0`}
+                          className={`w-4 h-4 text-gray-400 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-gray-50 transition-colors duration-200 flex-shrink-0`}
                         />
                       </Link>
                     );
@@ -622,7 +622,7 @@ export function SearchButton({ className }: { className?: string }) {
         className={cn(
           "bg-transparent border border-gray-300 dark:border-white/20 text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-white/10 h-8 w-8 p-0 rounded-md flex items-center justify-center transition-all duration-300 relative z-10",
           isExpanded
-            ? "hover:bg-gray-800 opacity-0 pointer-events-none"
+            ? "hover:bg-gray-100 dark:hover:bg-gray-800 opacity-0 pointer-events-none"
             : "opacity-100",
           className
         )}
